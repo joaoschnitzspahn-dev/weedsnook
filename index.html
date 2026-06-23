@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stoner Weeds 8ball — Coffee Shop Pool Lounge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="smoke-container"></div>
+
+  <!-- LOGIN / CADASTRO -->
+  <div id="auth-screen" class="screen active">
+    <div class="menu-bg"></div>
+    <div class="menu-content auth-panel">
+      <div class="neon-sign compact">
+        <h1 class="game-title small">STONER WEEDS</h1>
+        <h2 class="game-subtitle">8 BALL POOL</h2>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Entrar</button>
+        <button class="auth-tab" data-tab="register">Cadastrar</button>
+      </div>
+      <form id="login-form" class="auth-form">
+        <input type="text" id="login-user" placeholder="Usuário" autocomplete="username" required minlength="3">
+        <input type="password" id="login-pass" placeholder="Senha" autocomplete="current-password" required minlength="4">
+        <button type="submit" class="start-btn">ENTRAR</button>
+      </form>
+      <form id="register-form" class="auth-form hidden">
+        <input type="text" id="reg-user" placeholder="Escolha um usuário" autocomplete="username" required minlength="3">
+        <input type="password" id="reg-pass" placeholder="Escolha uma senha" autocomplete="new-password" required minlength="4">
+        <p class="auth-hint">Novos jogadores começam com <strong>10.000 fichas</strong></p>
+        <button type="submit" class="start-btn">CRIAR CONTA</button>
+      </form>
+      <p id="auth-error" class="auth-error"></p>
+      <div id="server-warning" class="server-warning hidden"></div>
+      <details class="server-config">
+        <summary>Jogar de outra casa / outro PC</summary>
+        <p class="auth-hint">Mesma rede Wi-Fi: use o IP do PC que roda o servidor.<br>Outra cidade: o servidor precisa estar online na internet.</p>
+        <input type="text" id="server-url" class="select-input" placeholder="http://192.168.0.10:3456">
+        <button type="button" id="save-server-btn" class="start-btn small">Salvar endereço</button>
+      </details>
+    </div>
+  </div>
+
+  <!-- HUB PRINCIPAL -->
+  <div id="hub-screen" class="screen">
+    <div class="menu-bg"></div>
+    <div class="menu-content hub-content">
+      <div class="hub-top">
+        <div class="hub-avatar" id="hub-avatar"></div>
+        <div class="hub-user-info">
+          <span class="hub-username" id="hub-username">—</span>
+          <span class="hub-chips"><span data-icon="coin" data-size="16"></span> <span id="hub-chips">0</span> fichas</span>
+        </div>
+        <button class="icon-btn hub-logout" id="btn-logout" title="Sair"><span data-icon="back" data-size="18"></span></button>
+      </div>
+      <div class="neon-sign">
+        <span class="neon-coffee"><span data-icon="coffee" data-size="18"></span> COFFEE SHOP</span>
+        <h1 class="game-title">STONER WEEDS</h1>
+        <span class="neon-weed"><span data-icon="leaf" data-size="18"></span> LOUNGE</span>
+      </div>
+      <div class="hub-grid">
+        <button class="hub-btn" id="btn-play"><span data-icon="play" data-size="28"></span> Jogar</button>
+        <button class="hub-btn" id="btn-multiplayer"><span data-icon="career" data-size="28"></span> Multiplayer</button>
+        <button class="hub-btn" id="btn-friends"><span data-icon="career" data-size="28"></span> Amigos</button>
+        <button class="hub-btn" id="btn-ranking"><span data-icon="trophy" data-size="28"></span> Ranking</button>
+        <button class="hub-btn" id="btn-shop"><span data-icon="coin" data-size="28"></span> Loja</button>
+        <button class="hub-btn" id="btn-profile"><span data-icon="target" data-size="28"></span> Perfil</button>
+      </div>
+      <div class="save-stats">
+        <span><span data-icon="trophy" data-size="14"></span> <span id="stat-wins">0</span> vitórias</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RANKING -->
+  <div id="ranking-screen" class="screen">
+    <div class="menu-bg"></div>
+    <div class="menu-content wide">
+      <button class="back-btn" id="ranking-back"><span data-icon="back" data-size="18"></span> Voltar</button>
+      <h2 class="screen-title">RANKING MULTIPLAYER</h2>
+      <p class="screen-sub">Jogadores com mais vitórias online (amigos, salas, apostas)</p>
+      <div id="ranking-list" class="ranking-list"></div>
+    </div>
+  </div>
+
+  <!-- AMIGOS -->
+  <div id="friends-screen" class="screen">
+    <div class="menu-bg"></div>
+    <div class="menu-content wide">
+      <button class="back-btn" id="friends-back"><span data-icon="back" data-size="18"></span> Voltar</button>
+      <h2 class="screen-title">AMIGOS</h2>
+      <div class="add-friend-row">
+        <input type="text" id="add-friend-input" placeholder="Nome de usuário">
+        <button id="add-friend-btn" class="start-btn small">Adicionar</button>
+      </div>
+      <div id="friends-list" class="friends-list"></div>
+    </div>
+  </div>
+
+  <!-- MULTIPLAYER -->
+  <div id="multiplayer-screen" class="screen">
+    <div class="menu-bg"></div>
+    <div class="menu-content wide">
+      <button class="back-btn" id="mp-back"><span data-icon="back" data-size="18"></span> Voltar</button>
+      <h2 class="screen-title">MULTIPLAYER</h2>
+      <div class="mp-panel">
+        <h3>Criar sala</h3>
+        <label>Mesa / Cidade</label>
+        <select id="mp-table-select" class="select-input"></select>
+        <label>Aposta (fichas)</label>
+        <input type="number" id="mp-bet" class="select-input" value="500" min="0" step="100">
+        <label>Convidar amigo</label>
+        <select id="mp-friend-select" class="select-input"><option value="">— Qualquer um com código —</option></select>
+        <button id="mp-create-btn" class="start-btn">CRIAR SALA</button>
+      </div>
+      <div class="mp-panel">
+        <h3>Entrar com código</h3>
+        <input type="text" id="mp-room-code" class="select-input" placeholder="Código da sala" maxlength="8">
+        <button id="mp-join-btn" class="start-btn">ENTRAR</button>
+      </div>
+      <div id="mp-room-info" class="mp-room-info hidden">
+        <p>Sala: <strong id="mp-room-id">—</strong></p>
+        <p id="mp-wait-msg">Aguardando oponente...</p>
+        <button id="mp-start-btn" class="start-btn hidden">INICIAR PARTIDA</button>
+      </div>
+      <p id="mp-error" class="auth-error"></p>
+    </div>
+  </div>
+
+  <!-- LOJA -->
+  <div id="shop-screen" class="screen">
+    <div class="menu-bg"></div>
+    <div class="menu-content wide">
+      <button class="back-btn" id="shop-back"><span data-icon="back" data-size="18"></span> Voltar</button>
+      <h2 class="screen-title">LOJA <span class="shop-balance"><span data-icon="coin" data-size="16"></span> <span id="shop-chips">0</span></span></h2>
+      <div class="shop-tabs">
+        <button class="shop-tab active" data-shop="cues">Tacos</button>
+        <button class="shop-tab" data-shop="tables">Mesas</button>
+      </div>
+      <div id="shop-cues" class="shop-grid"></div>
+      <div id="shop-tables" class="shop-grid hidden"></div>
+    </div>
+  </div>
+
+  <!-- PERFIL / AVATAR -->
+  <div id="profile-screen" class="screen">
+    <div class="menu-bg"></div>
+    <div class="menu-content">
+      <button class="back-btn" id="profile-back"><span data-icon="back" data-size="18"></span> Voltar</button>
+      <h2 class="screen-title">SEU PERFIL</h2>
+      <div class="profile-layout">
+        <div class="profile-preview" id="profile-avatar-preview"></div>
+        <div class="profile-options">
+          <label>Tom de pele</label>
+          <div id="opt-skin" class="color-row"></div>
+          <label>Cabelo</label>
+          <div id="opt-hair" class="option-row"></div>
+          <label>Cor do cabelo</label>
+          <div id="opt-haircolor" class="color-row"></div>
+          <label>Chapéu</label>
+          <div id="opt-hat" class="option-row"></div>
+          <label>Camisa</label>
+          <div id="opt-shirt" class="color-row"></div>
+          <button id="save-profile-btn" class="start-btn">SALVAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU DE MODOS -->
+  <div id="mode-screen" class="screen">
+    <div class="menu-bg"></div>
+    <div class="menu-content">
+      <button class="back-btn" id="mode-back"><span data-icon="back" data-size="18"></span> Voltar</button>
+      <h2 class="screen-title">ESCOLHA O MODO</h2>
+      <label class="table-select-label">Mesa do coffee shop</label>
+      <select id="solo-table-select" class="select-input mb"></select>
+      <div class="mode-grid">
+        <button class="mode-card" data-mode="quick">
+          <span class="mode-icon" data-icon="quick" data-size="36"></span>
+          <span class="mode-name">Partida Rápida</span>
+          <span class="mode-desc">1 vs IA</span>
+        </button>
+        <button class="mode-card" data-mode="career">
+          <span class="mode-icon" data-icon="career" data-size="36"></span>
+          <span class="mode-name">Carreira</span>
+          <span class="mode-desc">Derrote o coffee shop</span>
+        </button>
+        <button class="mode-card" data-mode="tournament">
+          <span class="mode-icon" data-icon="trophy" data-size="36"></span>
+          <span class="mode-name">Torneio</span>
+          <span class="mode-desc">Aposta 1000 fichas — prêmio 5000</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIFICULDADE -->
+  <div id="diff-screen" class="screen">
+    <div class="menu-bg"></div>
+    <div class="menu-content">
+      <button class="back-btn" id="diff-back"><span data-icon="back" data-size="18"></span> Voltar</button>
+      <h2 class="screen-title">DIFICULDADE</h2>
+      <div class="difficulty-btns">
+        <button class="diff-btn" data-diff="easy"><span class="diff-icon" data-icon="easy" data-size="28"></span><span class="diff-name">Fácil</span></button>
+        <button class="diff-btn" data-diff="medium"><span class="diff-icon" data-icon="target" data-size="28"></span><span class="diff-name">Médio</span></button>
+        <button class="diff-btn" data-diff="hard"><span class="diff-icon" data-icon="hard" data-size="28"></span><span class="diff-name">Difícil</span></button>
+      </div>
+      <button id="quick-start-btn" class="start-btn" disabled>ENTRAR NA MESA</button>
+    </div>
+  </div>
+
+  <!-- CARREIRA -->
+  <div id="career-screen" class="screen">
+    <div class="menu-bg"></div>
+    <div class="menu-content wide">
+      <button class="back-btn" id="career-back"><span data-icon="back" data-size="18"></span> Voltar</button>
+      <h2 class="screen-title">MODO CARREIRA</h2>
+      <div id="career-list" class="career-list"></div>
+    </div>
+  </div>
+
+  <!-- TORNEIO -->
+  <div id="tournament-screen" class="screen">
+    <div class="menu-bg"></div>
+    <div class="menu-content">
+      <button class="back-btn" id="tournament-back"><span data-icon="back" data-size="18"></span> Voltar</button>
+      <h2 class="screen-title">TORNEIO</h2>
+      <p class="screen-sub">Entrada: 1.000 fichas · Prêmio: 5.000 fichas</p>
+      <div class="tournament-bracket" id="tournament-bracket"></div>
+      <button id="tournament-start-btn" class="start-btn">INICIAR TORNEIO</button>
+    </div>
+  </div>
+
+  <!-- JOGO -->
+  <div id="game-screen" class="screen">
+    <header class="game-header">
+      <div class="header-left">
+        <div class="player-chip" id="p1-chip"><div class="mini-avatar" id="p1-avatar"></div><span id="p1-name">Você</span></div>
+      </div>
+      <div class="header-center">
+        <div id="bet-display" class="bet-badge hidden"></div>
+        <div id="turn-indicator" class="turn-badge player-turn">Sua vez</div>
+        <div id="group-indicator" class="group-badge">Abertos</div>
+      </div>
+      <div class="header-right">
+        <div class="player-chip opponent" id="p2-chip"><span id="p2-name">IA</span><div class="mini-avatar" id="p2-avatar"></div></div>
+        <button id="guide-toggle" class="icon-btn" title="Guias"><span data-icon="guide" data-size="18"></span></button>
+        <button id="pause-btn" class="icon-btn" title="Pausar"><span data-icon="pause" data-size="18"></span></button>
+        <button id="menu-btn" class="icon-btn" title="Menu"><span data-icon="menu" data-size="18"></span></button>
+      </div>
+    </header>
+    <div class="game-area">
+      <canvas id="pool-canvas"></canvas>
+      <div id="shot-hint" class="shot-hint"><span data-icon="mouse" data-size="16"></span> Clique esquerdo, afaste o mouse e solte para tacar</div>
+      <div id="table-name-badge" class="table-badge"></div>
+    </div>
+    <footer class="game-footer">
+      <div id="message-box" class="message-box">Bem-vindo!</div>
+      <div class="footer-stats"><span id="ball-count">Bolas: 15</span></div>
+    </footer>
+  </div>
+
+  <!-- OVERLAYS -->
+  <div id="invite-overlay" class="overlay hidden">
+    <div class="overlay-panel">
+      <h2>Convite de Jogo</h2>
+      <p id="invite-msg"></p>
+      <button id="invite-accept" class="overlay-btn">Aceitar</button>
+      <button id="invite-decline" class="overlay-btn danger">Recusar</button>
+    </div>
+  </div>
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="overlay-panel">
+      <h2>Pausa</h2>
+      <button id="resume-btn" class="overlay-btn">Continuar</button>
+      <button id="restart-btn" class="overlay-btn">Nova Partida</button>
+      <button id="quit-btn" class="overlay-btn danger">Sair</button>
+    </div>
+  </div>
+  <div id="gameover-overlay" class="overlay hidden">
+    <div class="overlay-panel gameover">
+      <h2 id="gameover-title">Fim de Jogo</h2>
+      <p id="gameover-msg"></p>
+      <div id="gameover-reward" class="gameover-reward hidden"></div>
+      <button id="playagain-btn" class="overlay-btn">Jogar Novamente</button>
+      <button id="quit2-btn" class="overlay-btn">Voltar ao Menu</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

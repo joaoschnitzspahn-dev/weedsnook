@@ -1,0 +1,14 @@
+{
+  "name": "stoner-weeds-8ball",
+  "version": "2.0.0",
+  "description": "Stoner Weeds 8ball — Coffee Shop Pool with multiplayer",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^0.27.0",
+    "ws": "^8.18.0"
+  }
+}
